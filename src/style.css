@@ -1,0 +1,81 @@
+:root {
+  --cream: #f5eada;
+  --tan: #e4d0b3;
+  --paper: #fcf7ef;
+  --brown: #3a2415;
+  --bronze: #74471b;
+  --bronze-soft: #875a2c;
+  --bronze-light: #dcae78;
+  --display: 'Cormorant Garamond', serif;
+  --bar: 6.5rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--bronze);
+  background: var(--paper);
+  font:
+    1.0625rem/1.55 'Instrument Sans Variable',
+    sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 500;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--bronze);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.button:hover {
+  background: #5c3712;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
