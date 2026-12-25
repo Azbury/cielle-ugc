@@ -1,53 +1,72 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { contact, profile, services, work } from './content'
+import { ref } from 'vue'
+import { contact, photos, profile, services, work } from './content'
+import HeroPhone from './components/HeroPhone.vue'
+import SocialLinks from './components/SocialLinks.vue'
+import UnboxingArt from './components/UnboxingArt.vue'
 import WorkCard from './components/WorkCard.vue'
 
-const socials = contact.socials.filter((s) => s.url)
-
-// The header is see-through over the photo and turns cream once you scroll
-const scrolled = ref(false)
-const onScroll = () => (scrolled.value = window.scrollY > 40)
-onMounted(() => {
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
-})
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+// Only used on phones, where the links sit behind a button
+const menuOpen = ref(false)
 </script>
 
 <template>
   <a class="skip" href="#work">Skip to videos</a>
 
-  <header class="bar" :class="{ solid: scrolled }">
+  <header class="bar" @keydown.esc="menuOpen = false">
     <div class="wrap">
-      <a class="handle" href="#top">{{ profile.handle }}</a>
-      <nav aria-label="Main">
-        <a href="#work">Videos</a>
-        <a href="#services">Services</a>
+      <a class="handle" href="#top" style="padding-top: 10px;">{{ profile.handle }}</a>
+      <button
+        class="menu"
+        type="button"
+        aria-controls="main-nav"
+        :aria-expanded="menuOpen"
+        :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+        @click="menuOpen = !menuOpen"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path :d="menuOpen ? 'M5 5l14 14M19 5 5 19' : 'M3 7h18M3 12h18M3 17h18'" />
+        </svg>
+      </button>
+      <nav id="main-nav" aria-label="Main" :class="{ open: menuOpen }" @click="menuOpen = false">
         <a href="#about">About</a>
+        <a href="#work">Videos</a>
+        <a href="#photos">Photos</a>
+        <a href="#services">Services</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
+    <div v-if="menuOpen" class="backdrop" @click="menuOpen = false"></div>
   </header>
 
-  <div class="hero">
-    <img
-      v-if="profile.photo"
-      class="photo"
-      :src="profile.photo"
-      :alt="`${profile.firstName} ${profile.restOfName}`"
-    />
-    <div class="hello">
-      <p class="role">{{ profile.role }}</p>
-      <h1>
-        {{ profile.firstName }} <em>{{ profile.restOfName }}</em>
-      </h1>
-      <p class="intro">{{ profile.intro }}</p>
-      <a class="button" href="#work">Watch my videos</a>
-    </div>
-  </div>
-
   <main>
+    <div class="hero">
+      <div class="wrap stage">
+        <p class="script hi">Hi, I’m</p>
+        <h1>
+          <span class="first">{{ profile.firstName }}</span>
+          {{ ' ' }}
+          <span class="rest">{{ profile.restOfName }}</span>
+        </h1>
+        <p class="script role">{{ profile.role }} portfolio</p>
+        <HeroPhone class="device" />
+        <UnboxingArt class="art" />
+        <div class="actions">
+          <a class="button" href="#work">Watch my videos</a>
+          <SocialLinks />
+        </div>
+      </div>
+    </div>
+
+    <section id="about" class="blush">
+      <div class="wrap split about">
+        <h2>About me</h2>
+        <div>
+          <p v-for="p in profile.about" :key="p">{{ p }}</p>
+        </div>
+      </div>
+    </section>
+
     <section id="work" class="wrap">
       <h2>Videos</h2>
       <div class="reel">
@@ -55,7 +74,19 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       </div>
     </section>
 
-    <section id="services" class="tint">
+    <section id="photos" class="dark">
+      <div class="wrap">
+        <h2>Photos</h2>
+        <div class="grid">
+          <template v-for="(p, i) in photos" :key="i">
+            <img v-if="p.src" :src="p.src" :alt="p.alt" loading="lazy" />
+            <div v-else class="empty">Photo goes here</div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="pink">
       <div class="wrap split">
         <h2>What I can film for you</h2>
         <dl>
@@ -64,13 +95,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             <dd>{{ s.detail }}</dd>
           </div>
         </dl>
-      </div>
-    </section>
-
-    <section id="about" class="wrap split about">
-      <h2>About me</h2>
-      <div>
-        <p v-for="p in profile.about" :key="p">{{ p }}</p>
       </div>
     </section>
   </main>
@@ -83,11 +107,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         {{ contact.email }}
       </a>
       <p v-else class="todo">Her email goes here</p>
-      <ul v-if="socials.length">
-        <li v-for="s in socials" :key="s.name">
-          <a :href="s.url" target="_blank" rel="noopener">{{ s.name }}</a>
-        </li>
-      </ul>
+      <SocialLinks class="socials" />
     </div>
   </footer>
 </template>
@@ -106,17 +126,11 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 }
 
 .bar {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 2;
-  color: var(--paper);
-  transition:
-    background-color 0.25s,
-    color 0.25s;
-}
-.bar.solid {
-  color: var(--bronze);
-  background: var(--cream);
+  color: var(--berry);
+  background: var(--pink);
 }
 .bar .wrap {
   display: flex;
@@ -124,133 +138,182 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 2rem;
-  max-width: none;
+  max-width: 120rem;
   min-height: var(--bar);
 }
 .handle {
-  font-family: 'Parisienne', cursive;
-  font-size: 4rem;
+  font-family: var(--script);
+  font-size: 2.6rem;
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
 }
-
-/* Full-screen photo with the text centered over it */
-.hero {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  align-items: end;
-  min-height: min(100svh, 72rem);
-  color: var(--paper);
-  background: var(--brown);
-}
-.photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Framing is set for IMG_2031: keeps the top of her head just under the menu.
-     The second value stops the photo from running out at the bottom. */
-  object-position: 50% max(-61.5vw, min(100svh, 72rem) - 131vw);
-}
-/* Shade: dark behind the menu and the text, almost clear over her face */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    rgb(38 22 11 / 0.64),
-    rgb(38 22 11 / 0.5) var(--menu-end, 7%),
-    rgb(38 22 11 / 0.2) var(--menu-fade, 15%),
-    rgb(38 22 11 / 0.06) var(--face-start, 25%),
-    rgb(38 22 11 / 0.08) var(--face-end, 47%),
-    rgb(38 22 11 / 0.62) var(--text-start, 58%),
-    rgb(38 22 11 / 0.8)
-  );
-}
 nav {
   display: flex;
-  justify-content: flex-end;
-  margin-left: auto;
   flex-wrap: wrap;
-  gap: 0.25rem clamp(0.7rem, 3vw, 2.25rem);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 0 clamp(1rem, 3vw, 2.25rem);
 }
 nav a {
   padding-block: 0.6rem;
   text-decoration: none;
 }
+.menu,
+.backdrop {
+  display: none;
+}
 nav a:hover {
   text-decoration: underline;
   text-underline-offset: 0.35em;
 }
-.hello {
+
+/* Her name on the left, the phone in the middle, an unboxing drawing on the right */
+.hero {
+  --ink: var(--pink);
+  /* Overlaps the header by a hair so no light line shows between them */
+  margin-top: -1px;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--berry);
+}
+.stage {
   position: relative;
-  z-index: 1;
-  padding: 0 var(--gutter) clamp(2.5rem, 6svh, 4.5rem);
-  text-align: center;
-  text-shadow: 0 1px 14px rgb(38 22 11 / 0.55);
+  isolation: isolate;
+  display: grid;
+  grid-template:
+    'hi phone art' 1fr
+    'first phone art' auto
+    'rest phone art' auto
+    'role phone art' auto
+    'act phone art' 1fr / minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: clamp(1rem, 2vw, 2.5rem);
+  max-width: 120rem;
+  min-height: min(100svh - var(--bar), 68rem);
+  padding-block: 1.75rem 2.25rem;
+}
+/* Dark arch standing behind the phone */
+.stage::before {
+  content: '';
+  grid-area: 1 / 2 / -1 / 3;
+  z-index: -1;
+  margin: 2rem -5.5rem -2.25rem;
+  border-radius: 999px 999px 0 0;
+  background: var(--berry-dark);
+}
+.device {
+  grid-area: phone;
+  align-self: center;
+  width: min(25vw, (100svh - var(--bar) - 5rem) * 0.52, 30rem);
+}
+.script {
+  margin: 0;
+  color: var(--pink);
+  font-family: var(--script);
+  font-size: clamp(2.1rem, 3.5vw, 4.25rem);
+  line-height: 1.2;
+}
+.hi {
+  grid-area: hi;
+  align-self: end;
 }
 .role {
-  margin: 0 0 0.9rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  grid-area: role;
+  margin-top: 0.5rem;
+  font-size: clamp(1.7rem, 2.6vw, 3.1rem);
 }
 h1 {
-  margin: 0;
-  font-size: clamp(3.9rem, 8vw, 8.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  display: contents;
 }
-.intro {
-  max-width: 46ch;
-  margin: 1.4rem auto 1.9rem;
-  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-  text-wrap: balance;
+h1 span {
+  font-family: var(--display);
+  font-size: min(8.4vw, 19svh);
+  line-height: 0.95;
+}
+.first {
+  grid-area: first;
+}
+.rest {
+  grid-area: rest;
+  width: min-content;
+}
+.art {
+  grid-area: art;
+  place-self: center;
+  width: min(92%, 62svh, 36rem);
+}
+.actions {
+  grid-area: act;
+  align-self: start;
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
 }
 .hero .button {
-  color: var(--brown);
-  background: var(--bronze-light);
-  text-shadow: none;
+  color: var(--berry);
+  background: var(--paper);
 }
 .hero .button:hover {
-  background: var(--cream);
+  background: var(--pink);
 }
 
 section,
 footer {
-  padding-block: clamp(5rem, 10vw, 9rem);
+  padding-block: clamp(4.5rem, 9vw, 8rem);
 }
 h2 {
   margin: 0 0 clamp(2rem, 4vw, 3.25rem);
-  font-size: clamp(2.8rem, 5.6vw, 4.9rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  line-height: 1.05;
   text-wrap: balance;
 }
-
-.reel {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.75rem);
+.blush {
+  background: var(--blush);
+}
+.pink {
+  background: var(--pink);
+}
+.dark {
+  color: var(--paper);
+  background: var(--charcoal);
 }
 
-.tint {
-  background: var(--tan);
-}
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 0 clamp(2rem, 6vw, 6rem);
 }
+.about p {
+  max-width: 40ch;
+  margin: 0.5rem 0 1.25rem;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+}
+
+.reel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.75rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.grid > * {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.grid .empty {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 1px dashed rgb(253 243 242 / 0.5);
+  text-align: center;
+}
+
 dl {
   display: grid;
   gap: 2.25rem;
@@ -259,31 +322,24 @@ dl {
 dt {
   font-family: var(--display);
   font-size: clamp(1.75rem, 2.5vw, 2.2rem);
-  font-weight: 500;
   line-height: 1.2;
 }
 dd {
   max-width: 46ch;
   margin: 0.4rem 0 0;
-}
-.about p {
-  max-width: 38ch;
-  margin: 0.5rem 0 1.25rem;
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  color: var(--ink);
 }
 
 footer {
-  color: var(--bronze-light);
-  background: var(--brown);
   text-align: center;
 }
 footer h2 {
   margin-bottom: 1.25rem;
-  font-size: clamp(3.1rem, 7.8vw, 7rem);
 }
 footer p {
   max-width: 46ch;
   margin: 0 auto 2.25rem;
+  color: var(--ink);
   font-size: 1.2rem;
 }
 footer .todo {
@@ -294,71 +350,118 @@ footer .todo {
   border-radius: 999px;
 }
 .email {
-  color: var(--brown);
-  background: var(--bronze-light);
   overflow-wrap: anywhere;
 }
-.email:hover {
-  background: var(--cream);
-}
-ul {
-  display: flex;
-  flex-wrap: wrap;
+.socials {
   justify-content: center;
-  gap: 1.75rem;
-  margin: 2.25rem 0 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 2rem;
 }
 
-/* Alternate cards sit lower, so the row feels less like a grid */
-@media (min-width: 761px) {
-  .reel > :nth-child(even) {
-    margin-top: 4rem;
+/* Tablets: name on the left, phone on the right */
+@media (max-width: 1000px) {
+  .stage {
+    grid-template:
+      'hi phone' auto
+      'first phone' auto
+      'rest phone' auto
+      'role phone' auto
+      'art phone' 1fr
+      'act phone' auto / minmax(0, 1fr) auto;
+    min-height: 0;
+    padding-block: 2.5rem;
   }
-}
-
-/* Upright screens: zoom in so her face sits above the text */
-@media (max-aspect-ratio: 1/1) {
-  .hero {
-    --face-end: 45%;
-    --text-start: 55%;
+  .device {
+    width: 18rem;
+    margin-right: 1.5rem;
   }
-  .photo {
-    object-position: 47% 100%;
-    transform: scale(1.548);
-    transform-origin: 50% 100%;
+  h1 span {
+    font-size: 9.6vw;
+    white-space: nowrap;
+  }
+  .art {
+    place-self: center start;
+    width: 14rem;
+    margin-block: 1.5rem 0;
   }
 }
 
 @media (max-width: 760px) {
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+  }
+  .menu svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    background: var(--pink);
+  }
+  nav.open {
+    display: grid;
+  }
+  nav a {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid rgb(156 26 60 / 0.25);
+    font-family: var(--display);
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+  nav a:last-child {
+    border-bottom: 0;
+  }
+  /* Tapping anywhere outside the menu closes it */
+  .backdrop {
+    display: block;
+    position: fixed;
+    z-index: -1;
+    inset: var(--bar) 0 0;
+    background: rgb(40 4 14 / 0.55);
+  }
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* The menu takes two rows here, so its shade reaches further down */
-  .hero {
-    /* Short phones: enough height to keep the text off her face */
-    min-height: max(45rem, min(100svh, 72rem));
-    --menu-end: 16%;
-    --menu-fade: 22%;
-    --face-start: 29%;
+  .stage {
+    grid-template: 'hi' 'first' 'rest' 'role' 'phone' 'art' 'act' / minmax(0, 1fr);
+    padding-block: 1.5rem 3rem;
   }
-  .bar {
-    position: absolute;
+  .stage::before {
+    grid-area: 5 / 1 / -1 / -1;
+    margin: 0 calc(var(--gutter) * -1) -3rem;
   }
-  .bar.solid {
-    color: var(--paper);
-    background: none;
+  h1 span {
+    font-size: min(18.5vw, 7rem);
   }
-  .bar .wrap {
-    padding-block: 1rem 0.5rem;
+  .device {
+    justify-self: center;
+    width: min(76%, 20rem);
+    margin: 3.25rem 0 0;
   }
-  .handle {
-    font-size: 4.75rem;
+  .art {
+    place-self: center;
+    width: 15rem;
+    margin-block: 2rem 0.5rem;
   }
-  nav {
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
+  .actions {
+    justify-content: center;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   /* Swipe through videos on phones */
   .reel {
@@ -367,7 +470,7 @@ ul {
     grid-auto-columns: 68%;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
-    padding-bottom: 1.25rem;
+    padding-bottom: 2rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);

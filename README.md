@@ -2,14 +2,14 @@
 
 A one-page portfolio site for Chlorine Mae Pobre (Ci Elle), a UGC creator who makes short vertical videos for brands. Built with Vue 3 and Vite.
 
-> In progress: the videos and contact links are still to come, and some of the text is a draft.
+> In progress: the videos, product photos and contact links are still to come, and some of the text is a draft.
 
 ## Highlights
 
-- **Editable content in one file.** Text, videos, services and links live in [`src/content.js`](src/content.js), so the page can be updated without touching the components.
-- **Hero framed for each screen shape.** The same photo is repositioned with CSS for wide, upright and small screens, so her face stays clear of the menu and text.
-- **Readable text over a photo.** A gradient darkens the areas behind the menu and text and stays almost clear over the face.
-- **Header that adapts.** It is transparent over the photo and turns solid once you scroll. On phones it scrolls away with the page.
+- **Editable content in one file.** Text, videos, photos, services and links live in [`src/content.js`](src/content.js), so the page can be updated without touching the components.
+- **Hero built like a post.** A photo slideshow and her intro play on a phone made with CSS, with no carousel library.
+- **Videos in phone frames.** The frames are plain CSS around a normal video player.
+- **Header that adapts.** It stays at the top as you scroll, and on phones the links sit behind a menu button.
 - **Swipeable videos on phones.** The video grid becomes a horizontal row using CSS scroll snap, with no carousel library.
 - **Self-hosted fonts.** No requests to third-party font services.
 
@@ -33,11 +33,16 @@ npm run dev
 
 ```
 src/
-  content.js               Text, videos, services and links
+  content.js               Text, videos, photos, services and links
   App.vue                  Page layout and hero
-  components/WorkCard.vue  One video card
+  components/WorkCard.vue  One video card in a phone frame
+  components/SocialLinks.vue  Social and email icons
+  components/HeroPhone.vue  The phone in the hero
+  components/RibbonBow.vue  The ribbon on that phone
+  components/UnboxingArt.vue  The animated gift box in the hero
   style.css                Colours, type and shared styles
-public/images              Photos
+public/hero-images        Slideshow photos
+public/images             Product photos and video covers
 ```
 
 ## Photos and videos

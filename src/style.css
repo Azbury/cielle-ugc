@@ -1,13 +1,14 @@
 :root {
-  --cream: #f5eada;
-  --tan: #e4d0b3;
-  --paper: #fcf7ef;
-  --brown: #3a2415;
-  --bronze: #74471b;
-  --bronze-soft: #875a2c;
-  --bronze-light: #dcae78;
-  --display: 'Cormorant Garamond', serif;
-  --bar: 6.5rem;
+  --paper: #fdf3f2;
+  --blush: #fae6e5;
+  --pink: #f5d0d1;
+  --berry: #9c1a3c;
+  --berry-dark: #76102b;
+  --ink: #4a2a31;
+  --charcoal: #2b2628;
+  --display: 'Italiana', serif;
+  --script: 'Parisienne', cursive;
+  --bar: 5rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
 
@@ -19,13 +20,19 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: var(--bar);
   -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --bar: 4.25rem;
+  }
 }
 
 body {
   margin: 0;
-  color: var(--bronze);
+  color: var(--berry);
   background: var(--paper);
   font:
     1.0625rem/1.55 'Instrument Sans Variable',
@@ -35,7 +42,7 @@ body {
 h1,
 h2 {
   font-family: var(--display);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 a {
@@ -59,13 +66,13 @@ a {
   padding: 0.95rem 1.6rem;
   border-radius: 999px;
   color: var(--paper);
-  background: var(--bronze);
+  background: var(--berry);
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.15s;
 }
 .button:hover {
-  background: #5c3712;
+  background: var(--berry-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {
