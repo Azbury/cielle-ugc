@@ -1,0 +1,168 @@
+/* SVG animations, started by the v-in-view directive (directives/inView.js).
+   Keyframes only describe the starting or in-between look, so the artwork's
+   normal markup is always the finished state. Set --d to delay a part, --t to
+   change how long it takes, and --o on a parent to offset a whole drawing. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready [class*='m-'] {
+    --delay: calc(var(--o, 0s) + var(--d, 0s));
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Played once */
+  .motion-ready .m-pop {
+    animation: m-pop var(--t, 0.5s) var(--delay) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .motion-ready .m-fade {
+    animation: m-fade var(--t, 0.6s) var(--delay) ease-out backwards;
+  }
+  .motion-ready .m-letter {
+    animation: m-letter var(--t, 1.1s) var(--delay) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .motion-ready .m-grow-x {
+    transform-origin: left center;
+    animation: m-grow-x var(--t, 0.7s) var(--delay) ease-out backwards;
+  }
+  .motion-ready .m-tilt {
+    animation: m-tilt var(--t, 0.9s) var(--delay) ease-in-out;
+  }
+  .motion-ready .m-search {
+    animation: m-search var(--t, 2.4s) var(--delay) ease-in-out;
+  }
+  .motion-ready .m-lid {
+    transform-origin: left bottom;
+    animation: m-lid var(--t, 1.8s) var(--delay) ease-in-out;
+  }
+  .motion-ready .m-peek {
+    animation: m-peek var(--t, 1.8s) var(--delay) ease-in-out;
+  }
+  .motion-ready .m-press {
+    animation: m-press var(--t, 0.6s) var(--delay) ease-in-out;
+  }
+  .motion-ready .m-drip {
+    animation: m-drip var(--t, 0.6s) var(--delay) ease-in backwards;
+  }
+  .motion-ready .m-flash {
+    animation: m-flash var(--t, 0.6s) var(--delay) ease-out 2;
+  }
+
+  /* Gentle loops, paused while off screen */
+  .motion-ready .m-steam {
+    animation: m-steam 3.5s var(--delay) ease-in-out infinite backwards;
+  }
+  .motion-ready .m-twinkle {
+    animation: m-twinkle 3s var(--delay) ease-in-out infinite;
+  }
+  .motion-ready .m-sound {
+    animation: m-sound 1.4s var(--delay) ease-in-out infinite;
+  }
+
+  .motion-ready:not(.in-view) [class*='m-'] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes m-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m-letter {
+  from {
+    transform: translateY(62%);
+  }
+}
+@keyframes m-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes m-tilt {
+  20%,
+  60% {
+    transform: rotate(-9deg);
+  }
+  40%,
+  80% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes m-search {
+  25% {
+    transform: translate(9px, -3px);
+  }
+  50% {
+    transform: translate(5px, 5px);
+  }
+  75% {
+    transform: translate(-7px, 2px);
+  }
+}
+@keyframes m-lid {
+  30%,
+  70% {
+    transform: rotate(-22deg);
+  }
+}
+@keyframes m-peek {
+  15% {
+    transform: none;
+  }
+  40%,
+  62% {
+    transform: translate(9px, -18px);
+  }
+  80% {
+    transform: none;
+  }
+}
+@keyframes m-press {
+  50% {
+    transform: translateY(5px);
+  }
+}
+@keyframes m-drip {
+  from {
+    opacity: 0;
+    transform: translateY(-11px) scale(0.3);
+  }
+}
+@keyframes m-flash {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-steam {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes m-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes m-sound {
+  50% {
+    transform: scaleY(0.4);
+  }
+}

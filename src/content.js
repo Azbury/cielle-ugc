@@ -9,9 +9,17 @@ export const profile = {
   intro:
     'Creating authentic, engaging content that makes people stop scrolling and start connecting',
   about: [
-    // DRAFT: rewrite this in her own words.
-    'I’m Chlorine Mae, a UGC creator. I plan, film and edit videos made for the way people actually scroll.',
-    'You get footage that’s ready to post on your own channels or run as an ad.',
+    'I’m a 29-year-old UGC creator based in Philadelphia, passionate about creating authentic, engaging content that connects with audiences.',
+    'With a love for beauty, fashion, and food, I bring creativity and attention to detail to every project. From brainstorming concepts and planning shoots to filming and editing, I handle every step of the creative process myself.',
+    'I’ve built a growing community of over 10,000 followers on TikTok, where I share content that reflects my personality, creativity, and passion for discovering and showcasing brands.',
+  ],
+  // First photo goes in the arch, second one overlaps it. Files are in public/about.
+  aboutPhotos: [
+    {
+      src: '/about/IMG_0284.webp',
+      alt: 'Chlorine Mae in a plaid jacket, standing in front of dried corn stalks',
+    },
+    { src: '/about/IMG_0267.webp', alt: 'Chlorine Mae sitting on a hay bale among pumpkins' },
   ],
 }
 
@@ -64,22 +72,31 @@ export const photos = [
   { src: '', alt: '' },
 ]
 
-// DRAFT: keep only what she really offers.
+// What she offers, in the order it shows.
+// icon picks the drawing: review, day, unbox, closeup, talk, use, compare or photo.
+export const servicesNote = 'TikTok and Reels videos, plus product photos'
 export const services = [
-  { name: 'Unboxings', detail: 'First look, packaging and first reaction, filmed in one sitting.' },
-  { name: 'Product demos', detail: 'How it works and what it looks like in use, close up.' },
-  {
-    name: 'Talking to camera',
-    detail: 'A scripted or loose piece about why the product is useful.',
-  },
-  { name: 'Product photos', detail: 'Stills shot alongside the video, for posts and listings.' },
+  { icon: 'review', name: 'Product reviews' },
+  { icon: 'day', name: 'Day in the life' },
+  { icon: 'unbox', name: 'Unboxings' },
+  { icon: 'closeup', name: 'Aesthetic close-ups' },
+  { icon: 'talk', name: 'Talking vlogs' },
+  { icon: 'use', name: 'Product in use' },
+  { icon: 'compare', name: 'Before and afters' },
+  { icon: 'photo', name: 'Product photos' },
 ]
 
 export const contact = {
-  email: '',
-  // Full links, e.g. 'https://www.tiktok.com/@name'. Empty ones stay hidden.
+  email: 'cielle.mae711@gmail.com',
+  // Shown in the arch beside her contact details
+  photo: {
+    src: '/images/footer.webp',
+    alt: 'Chlorine Mae smiling in a cream beanie and burgundy coat, with a lit Christmas tree behind her',
+  },
+  // Full links, e.g. 'https://www.tiktok.com/@name'. The page shows the @name from each.
+  // Empty ones stay hidden.
   socials: [
-    { name: 'TikTok', url: '' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@ci.elle11' },
     { name: 'Instagram', url: '' },
   ],
 }

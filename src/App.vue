@@ -1,9 +1,12 @@
 <script setup>
 import { ref } from 'vue'
-import { contact, photos, profile, services, work } from './content'
+import { photos, profile, work } from './content'
+import AboutMe from './components/AboutMe.vue'
+import ContactFooter from './components/ContactFooter.vue'
 import HeroPhone from './components/HeroPhone.vue'
 import SocialLinks from './components/SocialLinks.vue'
 import UnboxingArt from './components/UnboxingArt.vue'
+import ServiceList from './components/ServiceList.vue'
 import WorkCard from './components/WorkCard.vue'
 
 // Only used on phones, where the links sit behind a button
@@ -58,14 +61,7 @@ const menuOpen = ref(false)
       </div>
     </div>
 
-    <section id="about" class="blush">
-      <div class="wrap split about">
-        <h2>About me</h2>
-        <div>
-          <p v-for="p in profile.about" :key="p">{{ p }}</p>
-        </div>
-      </div>
-    </section>
+    <AboutMe />
 
     <section id="work" class="wrap">
       <h2>Videos</h2>
@@ -86,30 +82,10 @@ const menuOpen = ref(false)
       </div>
     </section>
 
-    <section id="services" class="pink">
-      <div class="wrap split">
-        <h2>What I can film for you</h2>
-        <dl>
-          <div v-for="s in services" :key="s.name">
-            <dt>{{ s.name }}</dt>
-            <dd>{{ s.detail }}</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
+    <ServiceList />
   </main>
 
-  <footer id="contact">
-    <div class="wrap">
-      <h2>Have a product to show?</h2>
-      <p>Send me what it is, who it’s for and when you need the video.</p>
-      <a v-if="contact.email" class="button email" :href="`mailto:${contact.email}`">
-        {{ contact.email }}
-      </a>
-      <p v-else class="todo">Her email goes here</p>
-      <SocialLinks class="socials" />
-    </div>
-  </footer>
+  <ContactFooter />
 </template>
 
 <style scoped>
@@ -257,8 +233,7 @@ h1 span {
   background: var(--pink);
 }
 
-section,
-footer {
+section {
   padding-block: clamp(4.5rem, 9vw, 8rem);
 }
 h2 {
@@ -267,27 +242,9 @@ h2 {
   line-height: 1.05;
   text-wrap: balance;
 }
-.blush {
-  background: var(--blush);
-}
-.pink {
-  background: var(--pink);
-}
 .dark {
   color: var(--paper);
   background: var(--charcoal);
-}
-
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: 0 clamp(2rem, 6vw, 6rem);
-}
-.about p {
-  max-width: 40ch;
-  margin: 0.5rem 0 1.25rem;
-  color: var(--ink);
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
 }
 
 .reel {
@@ -312,49 +269,6 @@ h2 {
   padding: 1rem;
   border: 1px dashed rgb(253 243 242 / 0.5);
   text-align: center;
-}
-
-dl {
-  display: grid;
-  gap: 2.25rem;
-  margin: 0.5rem 0 0;
-}
-dt {
-  font-family: var(--display);
-  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
-  line-height: 1.2;
-}
-dd {
-  max-width: 46ch;
-  margin: 0.4rem 0 0;
-  color: var(--ink);
-}
-
-footer {
-  text-align: center;
-}
-footer h2 {
-  margin-bottom: 1.25rem;
-}
-footer p {
-  max-width: 46ch;
-  margin: 0 auto 2.25rem;
-  color: var(--ink);
-  font-size: 1.2rem;
-}
-footer .todo {
-  width: fit-content;
-  margin-bottom: 0;
-  padding: 0.8rem 1.6rem;
-  border: 1.5px dashed currentColor;
-  border-radius: 999px;
-}
-.email {
-  overflow-wrap: anywhere;
-}
-.socials {
-  justify-content: center;
-  margin-top: 2rem;
 }
 
 /* Tablets: name on the left, phone on the right */
@@ -433,9 +347,6 @@ footer .todo {
     inset: var(--bar) 0 0;
     background: rgb(40 4 14 / 0.55);
   }
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .stage {
     grid-template: 'hi' 'first' 'rest' 'role' 'phone' 'art' 'act' / minmax(0, 1fr);
     padding-block: 1.5rem 3rem;
@@ -446,6 +357,9 @@ footer .todo {
   }
   h1 span {
     font-size: min(18.5vw, 7rem);
+  }
+  .role {
+    margin-bottom: 1.5rem;
   }
   .device {
     justify-self: center;
@@ -463,20 +377,11 @@ footer .todo {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* Swipe through videos on phones */
+  /* Videos stack one under another */
   .reel {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 68%;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    padding-bottom: 2rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-  }
-  .reel > * {
-    scroll-snap-align: start;
+    grid-template-columns: minmax(0, 20rem);
+    justify-content: center;
+    gap: 2.5rem;
   }
 }
 </style>
